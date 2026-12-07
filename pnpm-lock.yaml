@@ -321,7 +321,7 @@ importers:
     devDependencies:
       vite:
         specifier: 'catalog:'
-        version: 7.3.5(@types/node@26.1.1)(less@4.6.4)(sass@1.100.0)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)
+        version: 7.3.5(@types/node@26.1.1)(less@4.6.4)(sass@1.100.0)(terser@5.51.4)(tsx@4.23.0)(yaml@2.9.0)
 
   packages-plugin/rollup-plugin-md:
     dependencies:
@@ -505,10 +505,10 @@ importers:
         version: 5.9.3
       vite:
         specifier: 'catalog:'
-        version: 7.3.5(@types/node@26.1.1)(less@4.6.4)(sass@1.100.0)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)
+        version: 7.3.5(@types/node@26.1.1)(less@4.6.4)(sass@1.100.0)(terser@5.51.4)(tsx@4.23.0)(yaml@2.9.0)
       vite-plugin-monkey:
         specifier: 'catalog:'
-        version: 7.1.9(postcss@8.5.16)(vite@7.3.5(@types/node@26.1.1)(less@4.6.4)(sass@1.100.0)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0))
+        version: 7.1.9(postcss@8.5.16)(vite@7.3.5(@types/node@26.1.1)(less@4.6.4)(sass@1.100.0)(terser@5.51.4)(tsx@4.23.0)(yaml@2.9.0))
 
   packages/later-url:
     dependencies:
@@ -4674,8 +4674,8 @@ packages:
     resolution: {integrity: sha512-uxc/zpqFg6x7C8vOE7lh6Lbda8eEL9zmVm/PLeTPBRhh1xCgdWaQ+J1CUieGpIfm2HdtsUpRv+HshiasBMcc6A==}
     engines: {node: '>=6'}
 
-  terser@5.48.0:
-    resolution: {integrity: sha512-J/9An6vs9Us6wKRriSFXBWdRZapREHqFzdNUKk0pmu804EMR6dr6winwo7e5JDxN4xahxQsuysyYFwlwj4XN/Q==}
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -5985,7 +5985,7 @@ snapshots:
   '@fastify/ajv-compiler@3.6.0':
     dependencies:
       ajv: 8.20.0
-      ajv-formats: 2.1.1(ajv@8.20.0)
+      ajv-formats: 2.1.1
       fast-uri: 2.4.0
 
   '@fastify/cors@8.5.0':
@@ -6197,7 +6197,7 @@ snapshots:
     dependencies:
       serialize-javascript: 6.0.2
       smob: 1.6.2
-      terser: 5.48.0
+      terser: 5.51.4
     optionalDependencies:
       rollup: 4.61.0
 
@@ -6593,12 +6593,12 @@ snapshots:
 
   acorn@8.17.0: {}
 
-  ajv-formats@2.1.1(ajv@8.20.0):
-    optionalDependencies:
+  ajv-formats@2.1.1:
+    dependencies:
       ajv: 8.20.0
 
-  ajv-formats@3.0.1(ajv@8.20.0):
-    optionalDependencies:
+  ajv-formats@3.0.1:
+    dependencies:
       ajv: 8.20.0
 
   ajv@6.15.0:
@@ -7525,7 +7525,7 @@ snapshots:
     dependencies:
       '@fastify/merge-json-schemas': 0.1.1
       ajv: 8.20.0
-      ajv-formats: 3.0.1(ajv@8.20.0)
+      ajv-formats: 3.0.1
       fast-deep-equal: 3.1.3
       fast-uri: 2.4.0
       json-schema-ref-resolver: 1.0.1
@@ -9575,7 +9575,7 @@ snapshots:
 
   tapable@2.3.3: {}
 
-  terser@5.48.0:
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
       acorn: 8.17.0
@@ -9699,7 +9699,7 @@ snapshots:
 
   v8flags@4.0.1: {}
 
-  vite-plugin-monkey@7.1.9(postcss@8.5.16)(vite@7.3.5(@types/node@26.1.1)(less@4.6.4)(sass@1.100.0)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)):
+  vite-plugin-monkey@7.1.9(postcss@8.5.16)(vite@7.3.5(@types/node@26.1.1)(less@4.6.4)(sass@1.100.0)(terser@5.51.4)(tsx@4.23.0)(yaml@2.9.0)):
     dependencies:
       acorn: 8.16.0
       acorn-walk: 8.3.5
@@ -9713,11 +9713,11 @@ snapshots:
       postcss-url: 10.1.4(postcss@8.5.16)
       systemjs: 6.15.1
     optionalDependencies:
-      vite: 7.3.5(@types/node@26.1.1)(less@4.6.4)(sass@1.100.0)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)
+      vite: 7.3.5(@types/node@26.1.1)(less@4.6.4)(sass@1.100.0)(terser@5.51.4)(tsx@4.23.0)(yaml@2.9.0)
     transitivePeerDependencies:
       - postcss
 
-  vite@7.3.5(@types/node@26.1.1)(less@4.6.4)(sass@1.100.0)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0):
+  vite@7.3.5(@types/node@26.1.1)(less@4.6.4)(sass@1.100.0)(terser@5.51.4)(tsx@4.23.0)(yaml@2.9.0):
     dependencies:
       esbuild: 0.27.7
       fdir: 6.5.0(picomatch@4.0.4)
@@ -9730,7 +9730,7 @@ snapshots:
       fsevents: 2.3.3
       less: 4.6.4
       sass: 1.100.0
-      terser: 5.48.0
+      terser: 5.51.4
       tsx: 4.23.0
       yaml: 2.9.0
 
