@@ -17,6 +17,7 @@
     "@rollup/plugin-typescript": "catalog:",
     "rollup": "catalog:",
     "rollup-plugin-monkey": "catalog:",
+    "rollup-plugin-postcss": "catalog:",
     "tslib": "catalog:",
     "typescript": "catalog:"
   }

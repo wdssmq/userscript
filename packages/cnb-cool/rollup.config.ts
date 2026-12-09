@@ -3,7 +3,7 @@ import replace from "@rollup/plugin-replace";
 import typescript from "@rollup/plugin-typescript";
 // for prod
 import monkey, { monkeyPath, monkeyRequire } from "rollup-plugin-monkey";
-// import postcss from "rollup-plugin-postcss";
+import postcss from "rollup-plugin-postcss";
 
 import { gm_banner, gm_name, gm_require } from "./src/__info";
 
@@ -42,7 +42,7 @@ const prodConfig = {
   },
   plugins: [
     typescript(),
-    // postcss(),
+    postcss(),
   ],
 };
 
@@ -56,7 +56,7 @@ const devConfig = {
   },
   plugins: [
     typescript(),
-    // postcss(),
+    postcss(),
     monkey({
       listen: gobConfig.listen,
       onListen(web) {
