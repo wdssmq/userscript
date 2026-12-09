@@ -84,6 +84,9 @@
         _arrElChange = [];
         _bolLoaded = false;
         data = {};
+        get curUrl() {
+            return _curUrl();
+        }
         // 初始
         init() {
             // 根据 gobInfo 设置 gob 属性
@@ -348,6 +351,7 @@
     // 记录最近访问过的仓库或 issue，允许固定一条记录以一直显示，也可以取消固定
     // 历史卡片标记（独立 .grid 容器，直接挂在 tabs-content 内）
     const strCardRole = "cnb-history-card";
+    const strHistoryUrl = "https://cnb.cool/?type=todos";
     // 未固定记录的保留条数
     const intMaxHis = 20;
     // 解析当前路径是否为仓库 / issue 页面
@@ -601,6 +605,10 @@
     // 确保历史卡片存在（SPA 重渲染后自动补回），顺带记录当前访问
     function fnEnsureHistory() {
         fnRecordVisit();
+        if (gob.curUrl !== strHistoryUrl) {
+            fnRemoveCards();
+            return;
+        }
         const $content = fnGetContent();
         if (!$content || $n(`[data-role="${strCardRole}"]`)) {
             return;
