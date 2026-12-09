@@ -14,6 +14,7 @@ import { gob } from "./_gob";
 
 // 历史卡片标记（独立 .grid 容器，直接挂在 tabs-content 内）
 const strCardRole = "cnb-history-card";
+const strHistoryUrl = "https://cnb.cool/?type=todos";
 // 未固定记录的保留条数
 const intMaxHis = 20;
 
@@ -292,6 +293,10 @@ function fnRenderItems(): void {
 // 确保历史卡片存在（SPA 重渲染后自动补回），顺带记录当前访问
 function fnEnsureHistory(): void {
   fnRecordVisit();
+  if (gob.curUrl !== strHistoryUrl) {
+    fnRemoveCards();
+    return;
+  }
   const $content = fnGetContent();
   if (!$content || $n(`[data-role="${strCardRole}"]`)) {
     return;

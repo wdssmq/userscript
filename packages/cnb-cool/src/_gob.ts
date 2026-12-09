@@ -1,5 +1,5 @@
 import { gm_name } from "./__info";
-import { _log, fnElChange } from "./_base";
+import { _curUrl, _log, fnElChange } from "./_base";
 
 // 组织
 export interface OrgItem {
@@ -58,6 +58,10 @@ class Gob {
   declare orgList: OrgItem[];
   declare hisList: HisItem[];
   declare hisPins: string[];
+
+  get curUrl(): string {
+    return _curUrl();
+  }
 
   // 初始
   init(): this {
