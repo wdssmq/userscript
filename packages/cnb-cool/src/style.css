@@ -1,0 +1,28 @@
+div:has(> #cnb-issue-elevator) {
+  --cnb-width: 24px !important;
+  padding-right: var(--cnb-width);
+}
+
+#cnb-issue-elevator {
+  position: sticky;
+  top: 50vh;
+  height: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+#cnb-issue-elevator>[role="group"] {
+  position: absolute;
+  right: calc(-1 * var(--cnb-width));
+  width: var(--cnb-width);
+  box-sizing: border-box;
+  transform: translateY(-50%) translateX(4px);
+  pointer-events: auto;
+}
+
+#cnb-issue-elevator button {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  padding: 8px 0;
+}

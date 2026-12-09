@@ -4,3 +4,5 @@ declare module "node:process" {
   };
   export default process;
 }
+
+declare module "*.css";
