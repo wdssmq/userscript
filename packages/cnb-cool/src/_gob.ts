@@ -1,5 +1,5 @@
 import { gm_name } from "./__info";
-import { _log } from "./_base";
+import { _log, fnElChange } from "./_base";
 
 // 组织
 export interface OrgItem {
@@ -52,6 +52,7 @@ const gobInfo: Record<string, GobInfoItem> = {
 
 class Gob {
   readonly _lsKey = `${gm_name}_data`;
+  private readonly _arrElChange: Array<() => void> = [];
   _bolLoaded = false;
   data: Record<string, GobValue> = {};
   declare orgList: OrgItem[];
@@ -72,7 +73,18 @@ class Gob {
         },
       });
     }
+    let intTimer = 0;
+    fnElChange(document.body, () => {
+      clearTimeout(intTimer);
+      intTimer = setTimeout(() => {
+        this._arrElChange.forEach(fn => queueMicrotask(fn));
+      }, 500);
+    });
     return this;
+  }
+
+  fnElChange(fn: () => void): void {
+    this._arrElChange.push(fn);
   }
 
   // 读取

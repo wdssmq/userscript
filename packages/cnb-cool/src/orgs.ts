@@ -4,7 +4,6 @@ import {
   $na,
   _curUrl,
   _log,
-  fnElChange,
 } from "./_base";
 // 一个全局数据存储封装，带 ls 读写
 import { gob } from "./_gob";
@@ -71,15 +70,5 @@ function fnSaveOrgs(): void {
 // 首次执行
 fnSaveOrgs();
 
-// SPA 路由 / DOM 变化时重新检测（简单防抖）
-let intTimer = 0;
-let intLast = 0;
-fnElChange(document.body, () => {
-  const intNow = Date.now();
-  if (intNow - intLast < 500) {
-    clearTimeout(intTimer);
-  }
-  intLast = intNow;
-  clearTimeout(intTimer);
-  intTimer = setTimeout(fnSaveOrgs, 500);
-});
+// SPA 路由 / DOM 变化时重新检测
+gob.fnElChange(fnSaveOrgs);

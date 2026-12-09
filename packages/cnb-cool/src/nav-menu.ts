@@ -1,7 +1,6 @@
 import {
   $n,
   _log,
-  fnElChange,
 } from "./_base";
 
 // 一个全局数据存储封装，带 ls 读写
@@ -158,18 +157,8 @@ function fnEnsureMenu(): void {
   _log("[nav-menu]组织跳转菜单已添加");
 }
 
-// SPA 路由 / DOM 变化时重新检测（简单防抖）
-let intTimer = 0;
-let intLast = 0;
-fnElChange(document.body, () => {
-  const intNow = Date.now();
-  if (intNow - intLast < 500) {
-    clearTimeout(intTimer);
-  }
-  intLast = intNow;
-  clearTimeout(intTimer);
-  intTimer = setTimeout(fnEnsureMenu, 500);
-});
+// SPA 路由 / DOM 变化时重新检测
+gob.fnElChange(fnEnsureMenu);
 
 // 初次执行 + 短暂重试：脚本在 document-end 运行时头部可能尚未渲染，
 // 且整页加载后可能不再有 DOM 变化，观察者不会触发，需主动兜底
