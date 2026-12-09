@@ -81,6 +81,7 @@
     };
     class Gob {
         _lsKey = `${gm_name}_data`;
+        _arrElChange = [];
         _bolLoaded = false;
         data = {};
         // 初始
@@ -97,7 +98,17 @@
                     },
                 });
             }
+            let intTimer = 0;
+            fnElChange(document.body, () => {
+                clearTimeout(intTimer);
+                intTimer = setTimeout(() => {
+                    this._arrElChange.forEach(fn => queueMicrotask(fn));
+                }, 500);
+            });
             return this;
+        }
+        fnElChange(fn) {
+            this._arrElChange.push(fn);
         }
         // 读取
         load() {
@@ -185,18 +196,8 @@
     }
     // 首次执行
     fnSaveOrgs();
-    // SPA 路由 / DOM 变化时重新检测（简单防抖）
-    let intTimer$2 = 0;
-    let intLast$2 = 0;
-    fnElChange(document.body, () => {
-        const intNow = Date.now();
-        if (intNow - intLast$2 < 500) {
-            clearTimeout(intTimer$2);
-        }
-        intLast$2 = intNow;
-        clearTimeout(intTimer$2);
-        intTimer$2 = setTimeout(fnSaveOrgs, 500);
-    });
+    // SPA 路由 / DOM 变化时重新检测
+    gob.fnElChange(fnSaveOrgs);
 
     // -------------------------------------
     // 在 logo 标题后添加下拉菜单，快速跳转 ls 里保存的组织
@@ -328,18 +329,8 @@
         $wrap.append(fnCreateMenu());
         _log("[nav-menu]组织跳转菜单已添加");
     }
-    // SPA 路由 / DOM 变化时重新检测（简单防抖）
-    let intTimer$1 = 0;
-    let intLast$1 = 0;
-    fnElChange(document.body, () => {
-        const intNow = Date.now();
-        if (intNow - intLast$1 < 500) {
-            clearTimeout(intTimer$1);
-        }
-        intLast$1 = intNow;
-        clearTimeout(intTimer$1);
-        intTimer$1 = setTimeout(fnEnsureMenu, 500);
-    });
+    // SPA 路由 / DOM 变化时重新检测
+    gob.fnElChange(fnEnsureMenu);
     // 初次执行 + 短暂重试：脚本在 document-end 运行时头部可能尚未渲染，
     // 且整页加载后可能不再有 DOM 变化，观察者不会触发，需主动兜底
     let intRetry$1 = 0;
@@ -626,17 +617,7 @@
         }
     }
     fnInit();
-    // SPA 路由 / DOM 变化时重新检测（简单防抖）
-    let intTimer = 0;
-    let intLast = 0;
-    fnElChange(document.body, () => {
-        const intNow = Date.now();
-        if (intNow - intLast < 500) {
-            clearTimeout(intTimer);
-        }
-        intLast = intNow;
-        clearTimeout(intTimer);
-        intTimer = setTimeout(fnEnsureHistory, 500);
-    });
+    // SPA 路由 / DOM 变化时重新检测
+    gob.fnElChange(fnEnsureHistory);
 
 })();
