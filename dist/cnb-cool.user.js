@@ -416,6 +416,10 @@
         }
         obj.t = Date.now();
         obj.title = fnScrapeTitle(obj.type);
+        if (obj.type === "repo" && (obj.title === "DEFAULT_DESCRIPTION"
+            || obj.title === "基于 Docker 生态，对环境、缓存和插件进行抽象，通过声明式语法帮助开发者更高效地构建软件。")) {
+            return;
+        }
         // 合并时顺带清理误存的 issue 列表页记录
         const arrOld = gob.hisList
             .filter(item => !/\/-?\/issues\/?$/.test(item.path))
