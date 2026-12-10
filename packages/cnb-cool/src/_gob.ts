@@ -18,7 +18,7 @@ export interface HisItem {
   title?: string
 }
 
-type GobValue = OrgItem[] | HisItem[] | string[];
+type GobValue = OrgItem[] | HisItem[] | string[] | boolean;
 
 interface GobInfoItem {
   value: GobValue
@@ -48,6 +48,8 @@ const gobInfo: Record<string, GobInfoItem> = {
   hisList: { value: [] as HisItem[], persist: true },
   // 历史中固定显示的路径
   hisPins: { value: [] as string[], persist: true },
+  // Issue 时间线中隐藏非评论事件
+  bolHideIssueEvents: { value: false, persist: true },
 };
 
 class Gob {
@@ -58,6 +60,7 @@ class Gob {
   declare orgList: OrgItem[];
   declare hisList: HisItem[];
   declare hisPins: string[];
+  declare bolHideIssueEvents: boolean;
 
   get curUrl(): string {
     return _curUrl();

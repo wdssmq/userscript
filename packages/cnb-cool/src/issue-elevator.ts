@@ -2,6 +2,7 @@ import { $n } from "./_base";
 import { gob } from "./_gob";
 
 const strElevatorId = "cnb-issue-elevator";
+const strHideEventsClass = "cnb-issue-hide-events";
 const regIssuePath = /\/-\/issues\/\d+\/?$/;
 
 function fnGetComments($main: Element): Element[] {
@@ -9,6 +10,17 @@ function fnGetComments($main: Element): Element[] {
   return $timeline
     ? [...$timeline.children].filter($el => $el.matches(".issue-pull-activity.comment"))
     : [];
+}
+
+function fnUpdateEventsVisibility($main: Element, $elevator: Element): void {
+  $main.classList.toggle(strHideEventsClass, gob.bolHideIssueEvents);
+  const $toggle = $elevator.querySelector<HTMLButtonElement>("[data-target='toggle']");
+  if ($toggle) {
+    const strTitle = gob.bolHideIssueEvents ? "显示操作记录" : "隐藏操作记录";
+    $toggle.title = strTitle;
+    $toggle.setAttribute("aria-label", strTitle);
+    $toggle.setAttribute("aria-pressed", String(gob.bolHideIssueEvents));
+  }
 }
 
 function fnCreateElevator($main: Element): HTMLElement {
@@ -22,8 +34,9 @@ function fnCreateElevator($main: Element): HTMLElement {
 
   for (const [strTarget, strText, strTitle] of [
     ["first", "↑", "跳转至一楼"],
+    ["toggle", "≡", "隐藏操作记录"],
     ["last", "↓", "跳转至最后一条回复"],
-  ]) {
+  ] as const) {
     const $btn = document.createElement("button");
     $btn.type = "button";
     $btn.className = "t-button t-button--theme-primary t-button--variant-base";
@@ -31,6 +44,12 @@ function fnCreateElevator($main: Element): HTMLElement {
     $btn.textContent = strText;
     $btn.title = strTitle;
     $btn.addEventListener("click", () => {
+      if (strTarget === "toggle") {
+        gob.bolHideIssueEvents = !gob.bolHideIssueEvents;
+        gob.save();
+        fnUpdateEventsVisibility($main, $wrap);
+        return;
+      }
       if (!regIssuePath.test(window.location.pathname)) {
         return;
       }
@@ -63,6 +82,7 @@ function fnEnsureElevator(): void {
     $elevator = fnCreateElevator($main);
     $main.prepend($elevator);
   }
+  fnUpdateEventsVisibility($main, $elevator);
   const $last = $elevator.querySelector<HTMLButtonElement>("[data-target='last']");
   if ($last) {
     $last.disabled = fnGetComments($main).length < 2;

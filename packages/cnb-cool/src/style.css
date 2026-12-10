@@ -26,3 +26,11 @@ div:has(> #cnb-issue-elevator) {
   height: auto;
   padding: 4px 0;
 }
+
+.cnb-issue-hide-events .issue-pull-activity:not(.comment):not(.end) {
+  display: none;
+}
+
+#cnb-issue-elevator button[aria-pressed="true"] {
+  opacity: 0.6;
+}
