@@ -51,7 +51,7 @@
     }
   }
 
-  var css_248z = "div:has(> #cnb-issue-elevator) {\n  --cnb-width: 24px !important;\n  padding-right: var(--cnb-width);\n}\n\n#cnb-issue-elevator {\n  position: sticky;\n  top: 50vh;\n  height: 0;\n  z-index: 20;\n  pointer-events: none;\n}\n\n#cnb-issue-elevator>[role=\"group\"] {\n  position: absolute;\n  right: calc(-1 * var(--cnb-width));\n  width: var(--cnb-width);\n  box-sizing: border-box;\n  transform: translateY(-50%) translateX(4px);\n  pointer-events: auto;\n}\n\n#cnb-issue-elevator button {\n  width: 100%;\n  min-width: 0;\n  height: auto;\n  padding: 4px 0;\n}\n";
+  var css_248z = "div:has(> #cnb-issue-elevator) {\n  --cnb-width: 24px !important;\n  padding-right: var(--cnb-width);\n}\n\n#cnb-issue-elevator {\n  position: sticky;\n  top: 50vh;\n  height: 0;\n  z-index: 20;\n  pointer-events: none;\n}\n\n#cnb-issue-elevator>[role=\"group\"] {\n  position: absolute;\n  right: calc(-1 * var(--cnb-width));\n  width: var(--cnb-width);\n  box-sizing: border-box;\n  transform: translateY(-50%) translateX(4px);\n  pointer-events: auto;\n}\n\n#cnb-issue-elevator button {\n  width: 100%;\n  min-width: 0;\n  height: auto;\n  padding: 4px 0;\n}\n\n.cnb-issue-hide-events .issue-pull-activity:not(.comment):not(.end) {\n  display: none;\n}\n\n#cnb-issue-elevator button[aria-pressed=\"true\"] {\n  opacity: 0.6;\n}\n";
   styleInject(css_248z);
 
   const gm_name = "cnb-cool";
@@ -108,6 +108,8 @@
       hisList: { value: [], persist: true },
       // 历史中固定显示的路径
       hisPins: { value: [], persist: true },
+      // Issue 时间线中隐藏非评论事件
+      bolHideIssueEvents: { value: false, persist: true },
   };
   class Gob {
       _lsKey = `${gm_name}_data`;
@@ -661,12 +663,23 @@
   gob.fnElChange(fnEnsureHistory);
 
   const strElevatorId = "cnb-issue-elevator";
+  const strHideEventsClass = "cnb-issue-hide-events";
   const regIssuePath = /\/-\/issues\/\d+\/?$/;
   function fnGetComments($main) {
       const $timeline = $main.querySelector(".issue-pull");
       return $timeline
           ? [...$timeline.children].filter($el => $el.matches(".issue-pull-activity.comment"))
           : [];
+  }
+  function fnUpdateEventsVisibility($main, $elevator) {
+      $main.classList.toggle(strHideEventsClass, gob.bolHideIssueEvents);
+      const $toggle = $elevator.querySelector("[data-target='toggle']");
+      if ($toggle) {
+          const strTitle = gob.bolHideIssueEvents ? "显示操作记录" : "隐藏操作记录";
+          $toggle.title = strTitle;
+          $toggle.setAttribute("aria-label", strTitle);
+          $toggle.setAttribute("aria-pressed", String(gob.bolHideIssueEvents));
+      }
   }
   function fnCreateElevator($main) {
       const $wrap = document.createElement("div");
@@ -677,6 +690,7 @@
       $panel.setAttribute("aria-label", "Issue 楼层跳转");
       for (const [strTarget, strText, strTitle] of [
           ["first", "↑", "跳转至一楼"],
+          ["toggle", "≡", "隐藏操作记录"],
           ["last", "↓", "跳转至最后一条回复"],
       ]) {
           const $btn = document.createElement("button");
@@ -686,6 +700,12 @@
           $btn.textContent = strText;
           $btn.title = strTitle;
           $btn.addEventListener("click", () => {
+              if (strTarget === "toggle") {
+                  gob.bolHideIssueEvents = !gob.bolHideIssueEvents;
+                  gob.save();
+                  fnUpdateEventsVisibility($main, $wrap);
+                  return;
+              }
               if (!regIssuePath.test(window.location.pathname)) {
                   return;
               }
@@ -717,6 +737,7 @@
           $elevator = fnCreateElevator($main);
           $main.prepend($elevator);
       }
+      fnUpdateEventsVisibility($main, $elevator);
       const $last = $elevator.querySelector("[data-target='last']");
       if ($last) {
           $last.disabled = fnGetComments($main).length < 2;
