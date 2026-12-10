@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         cnb-cool
 // @namespace    https://www.wdssmq.com/
-// @version      1.1.0
+// @version      1.1.1
 // @author       沉冰浮水
 // @description  提升 cnb.cool 的使用体验
 // @license      MIT
@@ -51,7 +51,7 @@
     }
   }
 
-  var css_248z = "div:has(> #cnb-issue-elevator) {\n  --cnb-width: 24px !important;\n  padding-right: var(--cnb-width);\n}\n\n#cnb-issue-elevator {\n  position: sticky;\n  top: 50vh;\n  height: 0;\n  z-index: 20;\n  pointer-events: none;\n}\n\n#cnb-issue-elevator>[role=\"group\"] {\n  position: absolute;\n  right: calc(-1 * var(--cnb-width));\n  width: var(--cnb-width);\n  box-sizing: border-box;\n  transform: translateY(-50%) translateX(4px);\n  pointer-events: auto;\n}\n\n#cnb-issue-elevator button {\n  width: 100%;\n  min-width: 0;\n  height: auto;\n  padding: 4px 0;\n}\n\n.cnb-issue-hide-events .issue-pull-activity:not(.comment):not(.end) {\n  display: none;\n}\n\n#cnb-issue-elevator button[aria-pressed=\"true\"] {\n  opacity: 0.6;\n}\n";
+  var css_248z = "div:has(> #cnb-issue-elevator) {\n  --cnb-width: 24px !important;\n  padding-right: var(--cnb-width);\n}\n\n#cnb-issue-elevator {\n  position: sticky;\n  top: 50vh;\n  height: 0;\n  z-index: 20;\n  pointer-events: none;\n}\n\n#cnb-issue-elevator>[role=\"group\"] {\n  position: absolute;\n  right: calc(-1 * var(--cnb-width));\n  width: var(--cnb-width);\n  box-sizing: border-box;\n  transform: translateY(-50%) translateX(4px);\n  pointer-events: auto;\n}\n\n#cnb-issue-elevator button {\n  width: 100%;\n  min-width: 0;\n  height: auto;\n  padding: 4px 0;\n}\n\n.cnb-issue-hide-events .issue-pull-activity:not(.comment):not(.end):not(.npc-mentioned) {\n  display: none;\n}\n\n#cnb-issue-elevator button[aria-pressed=\"true\"] {\n  opacity: 0.6;\n}\n";
   styleInject(css_248z);
 
   const gm_name = "cnb-cool";
