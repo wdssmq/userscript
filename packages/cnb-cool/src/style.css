@@ -27,7 +27,7 @@ div:has(> #cnb-issue-elevator) {
   padding: 4px 0;
 }
 
-.cnb-issue-hide-events .issue-pull-activity:not(.comment):not(.end) {
+.cnb-issue-hide-events .issue-pull-activity:not(.comment):not(.end):not(.npc-mentioned) {
   display: none;
 }
 
