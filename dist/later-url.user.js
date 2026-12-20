@@ -594,7 +594,7 @@
   gob.filter = str => String(str).replace(/\s/g, "").replace(/#/g, "");
 
   // 发送链接信息到远程服务（CF）
-  // info: { uid, name, bvid, title, pubTime, pickTime, url, category }
+  // info: { uid, name, bvid, title, pubTime, pickTime, url, category, desc }
   gob.postCF = async (info, data = {}) => {
     // 未启用则不发请求
     if (!config.data.enableCf) {
@@ -654,6 +654,8 @@
       // 视频发布时间与提交时间，均为 Y-m-d H:i:s
       pubTime: info.pubTime,
       pickTime: info.pickTime,
+      // 视频简介，作为摘要
+      desc: info.desc || "",
     };
     // _log("gob.postZBP()\n", body);
     try {
@@ -997,6 +999,23 @@
       };
     },
 
+    // 从视频详情接口获取简介，作为视频摘要
+    async getDesc(bvid) {
+      if (!bvid) {
+        return "";
+      }
+      const url = `https://api.bilibili.com/x/web-interface/view?bvid=${bvid}`;
+      try {
+        const res = await fetch(url);
+        const json = await res.json();
+        return json.code === 0 && json.data ? String(json.data.desc || "") : "";
+      }
+      catch (error) {
+        _log("bilibili.getDesc() - error\n", error);
+        return "";
+      }
+    },
+
     // 从网页元素中获取投稿视频
     async getVideosFromPage($cards) {
       const videoList = $cards || [...this._$cards()];
@@ -1090,6 +1109,7 @@
             _error(`视频发布时间无法解析，未发送：${info.bvid}`);
             return false;
           }
+          info.desc = await bilibili.getDesc(info.bvid);
           const rltCF = await gob.postCF(info, data);
           const rltZBP = await gob.postZBP(info, data);
           // 无论成功与否，该 bvid 都算走过一遍 fnPost

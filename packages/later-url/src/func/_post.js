@@ -6,7 +6,7 @@ import config from "./_config";
 gob.filter = str => String(str).replace(/\s/g, "").replace(/#/g, "");
 
 // 发送链接信息到远程服务（CF）
-// info: { uid, name, bvid, title, pubTime, pickTime, url, category }
+// info: { uid, name, bvid, title, pubTime, pickTime, url, category, desc }
 gob.postCF = async (info, data = {}) => {
   // 未启用则不发请求
   if (!config.data.enableCf) {
@@ -66,6 +66,8 @@ gob.postZBP = async (info, data = {}) => {
     // 视频发布时间与提交时间，均为 Y-m-d H:i:s
     pubTime: info.pubTime,
     pickTime: info.pickTime,
+    // 视频简介，作为摘要
+    desc: info.desc || "",
   };
   // _log("gob.postZBP()\n", body);
   try {
