@@ -1,8 +1,9 @@
 import { getCollection } from "astro:content";
+import { config } from "@/config";
 
 export async function GET() {
-  const posts = await getCollection("gm_md");
-  const items = posts.map((post) => ({
+  const posts = (await getCollection("gm_md")).sort(config.func.sortPosts);
+  const items = posts.map(post => ({
     id: post.id,
     title: post.data.title,
     link: post.data.docUrl,
