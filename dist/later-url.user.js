@@ -593,6 +593,17 @@
   // 标题清洗：去空白与 #
   gob.filter = str => String(str).replace(/\s/g, "").replace(/#/g, "");
 
+  // 两套远程共用的推送字段
+  gob.postBody = (info, data = {}) => ({
+    uid: String(info.uid || data.uid || "").trim(),
+    name: info.name || data.username || "",
+    url: info.url,
+    title: info.title,
+    pubTime: info.pubTime,
+    pickTime: info.pickTime,
+    desc: info.desc || "",
+  });
+
   // 发送链接信息到远程服务（CF）
   // info: { uid, name, bvid, title, pubTime, pickTime, url, category, desc }
   gob.postCF = async (info, data = {}) => {
@@ -602,24 +613,21 @@
       return false;
     }
     const { baseUrl, authToken } = config.data;
-    gob.postIndex += 1;
-    info.title = gob.filter(info.title);
-    const url = `${baseUrl}add?url=${encodeURIComponent(info.url)}&title=${encodeURIComponent(info.title)}&author=${encodeURIComponent(data.username)}&category=${encodeURIComponent(data.category)}&pubTime=${encodeURIComponent(info.pubTime)}&pickTime=${encodeURIComponent(info.pickTime)}`;
-    _log(`gob.postCF() - ${gob.postIndex}\n`, url);
+    const url = `${baseUrl}add?token=${encodeURIComponent(authToken)}`;
+    const body = gob.postBody(info, data);
+    _log("gob.postCF()\n", url, body);
     try {
-      const res = await gob.http.get(url, {
-        Authorization: `Bearer ${authToken}`,
-      });
-      _log("gob.postCF()\n", res.responseText);
-      if (res.status !== 200) {
-        return false;
-      }
+      const res = await gob.http.postJson(url, body);
       const resJSON = JSON.parse(res.responseText);
       gob.remoteTotal = resJSON.data.count || 0;
       if (typeof data.showProgress === "function") {
+        gob.postIndex += 1;
         data.showProgress(gob.postIndex, gob.remoteTotal);
       }
-      return true;
+      const { code, msg } = resJSON.err;
+      const logInfo = msg === "" ? info.bvid : `${msg} - ${info.bvid}`;
+      _log(`gob.postCF() -> ${code} - ${logInfo}`);
+      return code === 0 || code === 6;
     }
     catch (error) {
       _log("gob.postCF() - error\n", error);
@@ -646,17 +654,7 @@
       _logOnce(`gob.postZBP() - 未登记的 UP，跳过发送：${uid}`);
       return false;
     }
-    const body = {
-      uid,
-      name: info.name || data.username || "",
-      url: info.url,
-      title: info.title,
-      // 视频发布时间与提交时间，均为 Y-m-d H:i:s
-      pubTime: info.pubTime,
-      pickTime: info.pickTime,
-      // 视频简介，作为摘要
-      desc: info.desc || "",
-    };
+    const body = gob.postBody(info, data);
     // _log("gob.postZBP()\n", body);
     try {
       const res = await gob.http.postJson(strUrl, body);
